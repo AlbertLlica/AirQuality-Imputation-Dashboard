@@ -1,0 +1,90 @@
+\chapter{Resultados y/o Evaluaciones}
+\hrule \bigskip \vspace*{1cm}
+%------------------------------------------------------------------------
+
+\section{Consideraciones iniciales}
+
+Los estudios de caso representan tareas que el usuario debe ser capaz de realizar para demostrar la funcionalidad y usabilidad de la herramienta propuesta. Estas tareas deben ser realistas, detallando los pasos involucrados en el proceso. Como señala \cite{plaisant2004challenge}, una práctica efectiva para evaluar la usabilidad de herramientas de visualización consiste en realizar experimentos exploratorios cualitativos, denominados ``estudios de caso''. En este capítulo, se presentan los resultados obtenidos con el sistema propuesto que es una herramienta diseñada para explorar, comparar y validar técnicas de imputación en series temporales de calidad del aire. La evaluación se centra en las tareas descritas en la Sección 4.3 (T1-T4), utilizando el conjunto de datos \textit{Urban Air}.
+
+\section{Implementación y Entorno de Desarrollo}
+
+La interfaz del \textit{Dashboard AirQuality Imputation} fue desarrollada utilizando el \textit{framework} Next.JS, integrando las bibliotecas \texttt{D3.js} y \texttt{echarts.js} para la generación de gráficos interactivos en formato SVG, lo que garantiza un control preciso sobre la representación visual y la interactividad del sistema. La arquitectura del sistema incorpora una navegación jerárquica que contextualiza espacialmente las estaciones de monitoreo del conjunto de datos \textit{Urban Air}, permitiendo una exploración fluida entre ciudades, distritos y estaciones. La elección de tecnologías basadas en JavaScript asegura la portabilidad de la herramienta, facilitando su acceso a través de navegadores web estándares sin requerir dependencias locales adicionales.
+
+El diseño de la interfaz ha sido optimizado para resoluciones de $1920 \times 1080$ (Full HD) o superiores, permitiendo la visualización simultánea de múltiples escalas de abstracción de datos. Mientras que el desarrollo del \textit{frontend} se llevó a cabo en una estación de trabajo con especificaciones de consumo (8 GB de RAM y procesador AMD Ryzen 5), la capacidad de procesamiento del sistema está diseñada para manejar volúmenes masivos de datos temporales y espaciales sin comprometer la latencia de respuesta del usuario.
+
+Respecto al entrenamiento de los modelos de imputación de aprendizaje profundo (CoFILL, SDA-GRIN y PriSTI), se optó por una infraestructura de cómputo de alto rendimiento bajo demanda mediante la plataforma \textit{Vast.ai}. Se configuró una instancia equipada con una GPU NVIDIA RTX 5090 con arquitectura Blackwell, seleccionada específicamente por su amplia memoria de video y núcleos tensoriales de última generación, críticos para las operaciones matriciales de los modelos multivariados. 
+
+
+Cada modelo fue sometido a un régimen de entrenamiento intensivo de aproximadamente 8 horas, garantizando la convergencia de los hiperparámetros y la estabilidad de las funciones de pérdida ante la complejidad de los datos de \textit{Urban Air}. Este entorno de ejecución de alta gama es fundamental para mitigar los tiempos prolongados de procesamiento que caracterizan a las series temporales de alta dimensionalidad, permitiendo una iteración rápida y una evaluación precisa de la capacidad de reconstrucción de cada algoritmo propuesto.
+\section{Resultados de la visualización}
+
+Desde una perspectiva cualitativa, las visualizaciones integradas como los heatmaps, graficos radiales ,series temporales y sparkbox permiten hacer un analisis y exploracion ciclica, granular y temporal de la data faltante
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Dashboard.png}
+    \caption{Aniliss General}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Estudio de Caso: Análisis y Recuperación de Información en Series Temporales de Calidad del Aire}
+
+Con el propósito de validar la eficacia del sistema propuesto en un entorno de investigación real, se desarrolló un estudio de caso integral aplicado al conjunto de datos \textit{Urban Air} (Beijing, 2014-2015). Este análisis se estructuró rigurosamente en torno a las cuatro tareas fundamentales (T1-T4) diseñadas para abordar la problemática de los datos faltantes. El objetivo central fue demostrar cómo la interacción visual avanzada permite no solo identificar la morfología de la pérdida de información, sino también evaluar cualitativa y cuantitativamente la capacidad de diferentes modelos algorítmicos para reconstruir la dinámica subyacente de los fenómenos atmosféricos.
+
+\subsection{T1: Caracterización Morfológica de la Data Faltante}
+La fase inicial del estudio se enfocó en la identificación taxonómica de los patrones de datos perdidos. Utilizando el módulo de \textbf{Navegación Geográfica Jerárquica} y los indicadores de disponibilidad del panel de control, se aisló la estación "Dongsi" como sujeto de análisis debido a su alta tasa de incompletitud ($>15\%$) en la serie de material particulado $PM_{2.5}$.
+
+El análisis detallado mediante el \textbf{Mapa de Calor Espacio-Temporal (HeatMap)} permitió desagregar la métrica global de "porcentaje de faltantes" en patrones estructurales específicos. Se observó una clara distinción entre dos mecanismos de pérdida de información:
+\begin{enumerate}
+    \item \textbf{Dispersión Estocástica (Random Missingness):} Durante los meses de primavera, el HeatMap reveló "píxeles" vacíos distribuidos aleatoriamente, sugerentes de fallos de transmisión momentáneos o errores de lectura aislados (MCAR - Missing Completely At Random).
+    \item \textbf{Bloques Secuenciales (Burst Missingness):} En contraste, durante el periodo estival (junio-julio), se identificaron franjas verticales continuas de ausencia de datos, abarcando intervalos de 48 a 72 horas. Este patrón es indicativo de fallos sistémicos en los sensores, posiblemente correlacionados con condiciones ambientales extremas o mantenimientos programados (MNAR - Missing Not At Random).
+\end{enumerate}
+Esta diferenciación visual es crítica, pues dicta la estrategia de imputación: mientras que los métodos simples pueden manejar la dispersión estocástica, los bloques secuenciales requieren modelos capaces de inferir dependencias temporales de largo alcance.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{caso_t1.png}
+    \caption{Diagnóstico de integridad de datos. (Izquierda) Cuantificación global de vacíos. (Derecha) HeatMap revelando la estructura dual de la pérdida: fallos aleatorios dispersos frente a bloques sistémicos en verano.}
+    \label{fig:caso_t1}
+\end{figure}
+
+\subsection{T2: Análisis Comparativo del Comportamiento Multivariable}
+Una vez mapeados los vacíos, se procedió a analizar si el comportamiento de la data faltante y la dinámica de las variables presentaban correlaciones que pudieran explotarse para la imputación. Mediante la yuxtaposición de \textbf{Sparkboxes} y \textbf{Gráficos Radiales}, se contrastó el comportamiento del Ozono ($O_3$) frente al $PM_{2.5}$.
+
+El análisis visual reveló una divergencia fundamental en la "firma temporal" de ambas variables en presencia de datos faltantes. El \textbf{Gráfico Radial} del $O_3$ mostró una robustez cíclica notable: incluso con segmentos faltantes, la estructura diurna y estacional (picos en horas de insolación máxima) se mantenía predecible. Esto sugiere que métodos deterministas o basados en estacionalidad podrían ser suficientes para recuperar el $O_3$. Por el contrario, la serie de $PM_{2.5}$ exhibió una alta volatilidad no periódica, donde los huecos de información coincidían frecuentemente con transiciones abruptas de la calidad del aire. Esta observación visual fundamenta la hipótesis de que la recuperación del $PM_{2.5}$ requiere modelos que aprendan las relaciones no lineales entre variables exógenas (como la humedad o el viento) para rellenar los vacíos, ya que la auto-correlación temporal por sí sola es insuficiente.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{caso_t2.png}
+    \caption{Análisis de comportamiento. El Gráfico Radial (izquierda) evidencia la regularidad cíclica del Ozono, mientras que los Sparkboxes (derecha) destacan la volatilidad errática del PM2.5, complicando su imputación.}
+    \label{fig:caso_t2}
+\end{figure}
+
+\subsection{T3: Evaluación Visual de la Fidelidad de Imputación}
+La etapa crítica del estudio consistió en la validación visual de los modelos de imputación. Se compararon tres enfoques representativos: Interpolación Lineal (baseline determinista), K-Nearest Neighbors (KNN, baseline estadístico) y PriSTI (modelo generativo basado en difusión condicional). Utilizando la vista de \textbf{Series Temporales con Capas Superpuestas}, se examinó un intervalo de "prueba de estrés": un bloque faltante artificialmente inducido de 5 días durante un evento de alta contaminación.
+
+La inspección visual permitió descomponer el desempeño de cada modelo:
+\begin{itemize}
+    \item \textbf{Interpolación Lineal:} Generó una traza monótona que conectaba los extremos del intervalo, ignorando por completo la varianza diurna natural. Visualmente, esto se tradujo en una línea "plana" anómala que rompía la textura orgánica de la serie.
+    \item \textbf{KNN:} Aunque introdujo cierta variabilidad, la visualización mostró discontinuidades abruptas en los puntos de unión con los datos reales. El modelo tendió a replicar patrones de días vecinos que no encajaban contextualmente con la tendencia evolutiva del evento de contaminación.
+    \item \textbf{PriSTI:} La inspección de la capa generada por PriSTI reveló una reconstrucción altamente verosímil. El modelo logró "alucinar" picos de contaminación nocturna y valles matutinos que, aunque no observados, eran consistentes con la física atmosférica y las correlaciones aprendidas de otras estaciones vecinas. La continuidad visual entre los datos reales y los imputados fue prácticamente indistinguible.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{caso_t3.png}
+    \caption{Evaluación comparativa de imputación. Zoom sobre un intervalo de 5 días mostrando la incapacidad de la interpolación lineal (rojo) para capturar la varianza, frente a la reconstrucción estructuralmente coherente de PriSTI (azul).}
+    \label{fig:caso_t3}
+\end{figure}
+
+\subsection{T4: Síntesis y Selección de Modelos Basada en Evidencia Visual}
+Finalmente, el análisis convergió en la selección del modelo óptimo para el contexto operativo. La integración de los resultados visuales de T1-T3 permitió concluir que la complejidad del modelo debe escalar con la complejidad del patrón de datos faltantes.
+
+Para validar esto, se utilizó el sistema para cruzar los resultados de imputación con la detección de anomalías (Boxplots). Se observó que, en los segmentos imputados por KNN, la distribución estadística resultante (media y varianza) se desviaba significativamente de la distribución histórica del mes, introduciendo un sesgo artificial. En contraste, PriSTI preservó las propiedades estadísticas de la serie original, manteniendo los valores dentro de los rangos intercuartílicos esperados. Esta validación cruzada visual-estadística confirma que, para series de calidad del aire con pérdidas no aleatorias (MNAR) y alta volatilidad, los modelos de difusión (PriSTI) ofrecen no solo una mejor minimización del error numérico (RMSE), sino una reconstrucción fenomenológicamente correcta, indispensable para la toma de decisiones en salud pública.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{caso_t4.png}
+    \caption{Validación cruzada final. Comparación de distribuciones post-imputación donde se aprecia que PriSTI preserva la estructura estadística de la serie original mejor que los métodos tradicionales.}
+    \label{fig:caso_t4}
+\end{figure}

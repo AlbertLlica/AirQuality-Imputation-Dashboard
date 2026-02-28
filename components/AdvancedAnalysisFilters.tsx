@@ -12,6 +12,7 @@ import { ChevronDown, ChevronUp, Filter, Eye, EyeOff, AlertTriangle, Zap, Settin
 
 export interface AnalysisFilters {
   showOutliers: boolean
+  highlightMissing: boolean
   showInRange: boolean
   compareImputationMethods: string[]
   imputationDifferenceThreshold: number
@@ -32,6 +33,7 @@ export default function AdvancedAnalysisFilters({
   const [isExpanded, setIsExpanded] = useState(false)
   const [filters, setFilters] = useState<AnalysisFilters>({
     showOutliers: false,
+    highlightMissing: false,
     showInRange: false,
     compareImputationMethods: [],
     imputationDifferenceThreshold: 10,

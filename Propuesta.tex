@@ -1,0 +1,91 @@
+
+\section{Sistema de Análisis y Visualización Interactiva}
+El sistema desarrollado implementa un enfoque de visualización analítica diseñado para abordar la complejidad inherente a los datos espacio-temporales de calidad del aire. Su arquitectura se fundamenta en principios de integración de vistas coordinadas y exploración interactiva, lo que permite al usuario navegar fluidamente desde una perspectiva macroscópica regional hasta el detalle granular de una estación específica. Esta capacidad de exploración multinivel resulta crucial para identificar patrones de pérdida de información, comprender la distribución de los contaminantes y evaluar con precisión la eficacia de los algoritmos de imputación en diferentes contextos ambientales y temporales \cite{van2016multi}.
+
+A continuación, se presenta un informe detallado sobre los componentes de la interfaz y la fundamentación analítica de cada técnica de visualización implementada en el sistema.
+
+\subsection{Interfaz Gráfica y Panel de Control}
+La interfaz de usuario ha sido concebida bajo el paradigma de "Overview+Detail" (Visión General más Detalle), centralizando el control operativo en un panel lateral interactivo (Figura \ref{fig:interfazgrafica}a). Este módulo actúa como el punto de entrada principal al sistema, permitiendo la configuración jerárquica del ámbito geográfico de análisis mediante una selección en cascada que avanza desde la Ciudad, pasando por el Distrito, hasta llegar a la Estación individual. A diferencia de los selectores convencionales, este componente ofrece retroalimentación inmediata al usuario, proporcionando métricas en tiempo real (Figura \ref{fig:interfazgrafica}a.1) sobre la disponibilidad de datos y la cobertura temporal de la selección actual, lo que agiliza la toma de decisiones sobre qué series analizar. Adicionalmente, se incorporan mecanismos de filtrado semántico y selectores por tipología de contaminante (Figura \ref{fig:interfazgrafica}a.3), facilitando la localización rápida de conjuntos de datos específicos dentro de grandes volúmenes de registros históricos.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\textwidth]{img/dashboard.png}
+    \caption{Vista general de la interfaz del sistema interactivo. (a) Panel de control y filtrado jerárquico; (b) Área de visualización principal; (c-e) Vistas auxiliares coordinadas.}
+    \label{fig:interfazgrafica}
+\end{figure}
+
+El área central de visualización responde dinámicamente a las interacciones realizadas en el panel de control, actualizando todas las vistas de manera sincronizada. La Figura \ref{fig:interfazgrafica}b muestra la serie temporal multivariable, que sirve como lienzo primario para la superposición de datos observados e imputados. Complementariamente, el sistema despliega vistas auxiliares para análisis estadísticos específicos: la Figura \ref{fig:interfazgrafica}c permite evaluar la distribución mensual mediante diagramas de caja para detectar variaciones estacionales en la dispersión de datos, mientras que las Figuras \ref{fig:interfazgrafica}d y \ref{fig:interfazgrafica}e están dedicadas al análisis de granularidad y patrones cíclicos, respectivamente. Esta disposición de múltiples vistas coordinadas permite al analista triangular la información desde diversas perspectivas simultáneas, robusteciendo significativamente el proceso de validación de datos.
+
+\subsection{Navegación Geográfica Jerárquica}
+La navegación geográfica constituye la columna vertebral de la exploración espacial dentro del sistema, implementando una estrategia de "drill-down" o profundización progresiva. Esta funcionalidad organiza la complejidad de los datos ambientales en una estructura lógica de tres niveles: Ciudad $\rightarrow$ Distrito $\rightarrow$ Estación. El sistema no se limita a filtrar la información, sino que recalcula y actualiza dinámicamente todas las métricas estadísticas y capas visuales para reflejar el nivel de agregación seleccionado.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{geomap.png}
+    \caption{Mecanismo de navegación geográfica multinivel.}
+    \label{fig:geomap}
+\end{figure}
+
+Desde una perspectiva analítica, esta jerarquía permite contextualizar los fenómenos de calidad del aire con gran precisión. En el nivel macro (Ciudad), es posible identificar gradientes regionales de contaminación o zonas geográficas con problemas sistémicos de infraestructura de sensores. Al descender al nivel de Distrito o Estación, el analista puede discriminar si una anomalía detectada (como un pico severo de contaminación o un vacío prolongado de datos) corresponde a un evento local aislado o es parte de un patrón regional más amplio. Asimismo, facilita la correlación espacial de fallos, permitiendo inferir si la pérdida de datos en múltiples estaciones vecinas obedece a causas compartidas, como problemas de conectividad o mantenimiento en una zona específica.
+
+\subsection{Visualizaciones Principales}
+
+\subsubsection{Diagrama de Proporción de Datos (Pie Chart)}
+Para proporcionar una evaluación inmediata y cuantitativa de la integridad de los datos, el sistema incorpora una visualización de sectores o "Pie Chart". Este gráfico cumple la función crítica de ilustrar la relación binaria entre la información observada y los registros ausentes dentro del periodo de análisis seleccionado, ofreciendo un resumen visual instantáneo de la completitud del dataset.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{piechart.png}
+    \caption{Distribución porcentual de integridad de datos.}
+    \label{fig:piechart}
+\end{figure}
+
+Su utilidad analítica reside en la capacidad para comunicar eficientemente la fiabilidad de la fuente de datos bajo estudio. Mediante una codificación de color categórica clara, permite al analista discernir rápidamente si una estación posee suficiente densidad de información para ser considerada válida en estudios posteriores. Un alto porcentaje de datos faltantes en este gráfico actúa como una alerta visual temprana sobre la necesidad de aplicar técnicas de imputación robustas o, en casos de pérdida crítica, descartar la serie para evitar la introducción de sesgos significativos en los modelos predictivos o análisis descriptivos subsecuentes.
+
+\subsubsection{Mapa de Calor Espacio-Temporal (HeatMap)}
+El Mapa de Calor o "HeatMap" se presenta como una visualización matricial densa, diseñada explícitamente para sintetizar grandes volúmenes de datos históricos en una única vista coherente. En esta representación, el eje temporal se proyecta horizontalmente, mientras que las estaciones o variables se organizan verticalmente como filas de la matriz, utilizando la saturación del color para codificar la magnitud de las mediciones o destacar la presencia de vacíos de información.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{HeatMap.png}
+    \caption{Matriz de densidad espacio-temporal (HeatMap).}
+    \label{fig:heatmap}
+\end{figure}
+
+Esta herramienta es fundamental para el reconocimiento de patrones macroscópicos y la detección de anomalías sistémicas. Permite identificar de un vistazo tendencias estacionales claras, como periodos de alta contaminación durante los meses de invierno, así como visualizar interrupciones simultáneas en la red de sensores, que aparecen como franjas verticales de ausencia de datos atravesando múltiples estaciones. Además, en el contexto específico de la imputación, el HeatMap facilita la validación cualitativa de los resultados, permitiendo a los expertos comparar la estructura visual de los datos reconstruidos con el comportamiento histórico y espacial circundante, asegurando que los valores imputados mantengan la coherencia con los patrones ambientales conocidos.
+
+\subsubsection{Gráfico Radial de Estacionalidad}
+Dada la naturaleza cíclica intrínseca de los fenómenos atmosféricos, se ha incorporado el Gráfico Radial, una visualización que proyecta las series temporales sobre un sistema de coordenadas polares. En esta configuración, el eje angular representa la dimensión cíclica (como los meses del año o las horas del día), mientras que el eje radial indica la intensidad del contaminante o la frecuencia de datos faltantes.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{radial.png}
+    \caption{Visualización radial para análisis de ciclos estacionales.}
+    \label{fig:radial}
+\end{figure}
+
+El valor analítico de esta representación radica en su capacidad superior para revelar la estacionalidad de manera intuitiva. Al conectar los puntos temporales secuenciales formando polígonos cerrados, esta gráfica facilita la percepción de la "forma" del comportamiento anual, permitiendo detectar desviaciones sutiles, como incrementos inusuales en épocas de lluvia o patrones atípicos de pérdida de datos en meses específicos. Asimismo, la superposición de múltiples variables en este formato permite identificar correlaciones y desfases temporales entre distintos contaminantes que podrían pasar desapercibidos en gráficos lineales convencionales, enriqueciendo la comprensión de la dinámica ambiental.
+
+\subsubsection{Series Temporales y Comparación de Imputación}
+La visualización de series temporales constituye el núcleo analítico del sistema, proporcionando una vista detallada en coordenadas cartesianas de la evolución cronológica de las variables de calidad del aire. Este gráfico se construye mediante un sofisticado sistema de capas que superpone los datos observados originales, los intervalos donde existen datos faltantes y las reconstrucciones generadas por los diversos algoritmos de imputación implementados (tales como KNN, PriSTI o medias móviles).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{serietemp.png}
+    \caption{Serie temporal multivariable con capas de imputación.}
+    \label{fig:serietemporal}
+\end{figure}
+
+Esta herramienta es indispensable para el diagnóstico fino y la validación rigurosa de los modelos de imputación. Permite al usuario realizar inspecciones microscópicas de la continuidad de los datos, evaluando visualmente la suavidad, la tendencia y la coherencia de las curvas imputadas en comparación con los datos reales adyacentes. Mediante herramientas de interacción avanzada como zoom y desplazamiento lateral, es posible correlacionar picos específicos con eventos externos conocidos (como incendios o festividades), ofreciendo una plataforma robusta para juzgar la idoneidad de un método de imputación específico frente a escenarios de pérdida de datos complejos.
+
+\subsubsection{Distribución Compacta (Sparkboxes)}
+Para resolver el desafío de monitorear eficientemente múltiples series temporales en un espacio de pantalla limitado sin sacrificar profundidad estadística, se desarrolló el componente visual denominado "Sparkbox". Esta visualización híbrida combina la eficiencia espacial de los \textit{sparklines} con la robustez descriptiva de los diagramas de caja (\textit{boxplots}), integrando en un solo elemento gráfico tanto la tendencia temporal evolutiva como la distribución probabilística de los datos.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{sparkbox.png}
+    \caption{Componente Sparkbox: Fusión de tendencia y estadística.}
+    \label{fig:sparkbox}
+\end{figure}
+
+El Sparkbox maximiza la relación "data-ink" (datos-tinta), permitiendo la comparación simultánea de decenas de estaciones o variables en una sola vista resumen. Su diseño dual faculta al analista para evaluar, en un solo golpe de vista, tanto la dirección del cambio (tendencia creciente, decreciente o estable) como la variabilidad estructural de los datos (dispersión, asimetría y presencia de valores atípicos). Esto convierte al Sparkbox en una herramienta de triaje ideal para identificar rápidamente qué series requieren atención prioritaria o presentan comportamientos anómalos dentro de un conjunto masivo de sensores, optimizando el flujo de trabajo del analista.

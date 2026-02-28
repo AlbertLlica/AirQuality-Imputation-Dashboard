@@ -1,0 +1,30 @@
+\chapter{Conclusiones y Trabajos Futuros}
+\hrule \bigskip \vspace*{1cm}
+
+\section{Conclusiones}
+
+El presente trabajo de tesis ha culminado en el desarrollo e implementación de un sistema de análisis visual interactivo diseñado para abordar la problemática de la imputación de datos en series temporales de calidad del aire. A partir de los resultados obtenidos en el estudio de caso y la evaluación técnica, se derivan las siguientes conclusiones principales:
+
+\begin{itemize}
+    \item \textbf{Eficacia de la Analítica Visual en la Caracterización de Datos Faltantes:} La integración de técnicas de visualización coordinada (Mapas de Calor, Gráficos Radiales y Navegación Geográfica) ha demostrado ser superior al análisis puramente estadístico para identificar la morfología de la pérdida de información. El sistema permitió distinguir con claridad entre patrones de pérdida estocástica (MCAR) y fallos sistémicos por bloques (MNAR), un diagnóstico visual que es fundamental para seleccionar la estrategia de imputación adecuada.
+    
+    \item \textbf{Superioridad de los Modelos Generativos Profundos:} La evaluación comparativa evidenció que los modelos basados en difusión condicional, específicamente PriSTI, superan significativamente a los métodos tradicionales (KNN e Interpolación Lineal) en escenarios de alta complejidad. Mientras que los métodos clásicos tendieron a suavizar la señal perdiendo información crítica, PriSTI logró reconstruir la varianza natural y los picos de contaminación no observados, preservando la coherencia fenomenológica de las series temporales.
+    
+    \item \textbf{Sinergia entre Visualización e Inteligencia Artificial:} La herramienta valida el paradigma de "Visual Analytics" al colocar al experto humano en el bucle de decisión. La capacidad de superponer capas visuales de diferentes métodos de imputación y contrastarlas interactivamente permitió una validación cualitativa que las métricas de error numérico (RMSE/MAE) no pueden proporcionar por sí solas, aumentando la confianza en los resultados del modelo.
+    
+    \item \textbf{Reducción de la Carga Cognitiva:} La arquitectura de interfaz jerárquica (Overview+Detail) facilitó la gestión de grandes volúmenes de datos espacio-temporales. Los analistas pudieron transitar fluidamente desde la identificación de anomalías regionales hasta el diagnóstico granular de una estación específica, optimizando los tiempos de análisis y detección de fallos.
+\end{itemize}
+
+\section{Trabajos Futuros}
+
+A pesar de los resultados prometedores, la investigación abre nuevas líneas de desarrollo que pueden potenciar la utilidad y el alcance del sistema:
+
+\begin{itemize}
+    \item \textbf{Integración de Fuentes Heterogéneas y Variables Exógenas:} Se propone extender el modelo de datos para incorporar variables meteorológicas (viento, humedad, temperatura) y datos de tráfico urbano en tiempo real. La correlación visual de estos factores externos con los niveles de contaminación podría mejorar tanto la precisión de los modelos de imputación como la capacidad explicativa del dashboard.
+    
+    \item \textbf{Procesamiento en Tiempo Real (Streaming):} Actualmente, el sistema opera sobre datasets históricos estáticos. Un trabajo futuro crítico es adaptar la arquitectura para soportar la ingestión y visualización de flujos de datos en tiempo real, permitiendo la detección de fallos de sensores y la imputación "al vuelo" para sistemas de alerta temprana.
+    
+    \item \textbf{Explicabilidad del Modelo (XAI):} Dado el carácter de "caja negra" de los modelos de aprendizaje profundo, sería valioso integrar técnicas de Inteligencia Artificial Explicable. Visualizaciones que resalten qué características o dependencias espacio-temporales tuvieron mayor peso en la decisión de imputación del modelo aumentarían la transparencia y la confianza del usuario final.
+    
+    \item \textbf{Evaluación de Usabilidad con Expertos de Dominio:} Si bien se han realizado pruebas funcionales, se requiere un estudio de usuario formal y longitudinal con meteorólogos y científicos de datos ambientales. Esto permitiría evaluar métricas de usabilidad (eficiencia, satisfacción) y refinar las interacciones visuales basándose en el flujo de trabajo real de los expertos.
+\end{itemize}

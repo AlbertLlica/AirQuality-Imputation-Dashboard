@@ -3,8 +3,6 @@ import type { AirQualityData, City, Station, District } from "@/types"
 
 export async function loadAirQualityData() {
   try {
-    console.log("Cargando datos desde archivos CSV...")
-
     // Cargar todos los archivos CSV
     const [airQualityRaw, stationsRaw, citiesRaw, districtsRaw] = await Promise.all([
       d3.csv("/data/airquality.csv"),
@@ -13,16 +11,9 @@ export async function loadAirQualityData() {
       d3.csv("/data/district.csv"),
     ])
 
-    console.log("Archivos CSV cargados:", {
-      airQuality: airQualityRaw.length,
-      stations: stationsRaw.length,
-      cities: citiesRaw.length,
-      districts: districtsRaw.length,
-    })
-
     // Procesar ciudades
     const cities: City[] = []
-    citiesRaw.forEach((d) => {
+    citiesRaw.forEach((d: { [key: string]: string }) => {
       if (d.city_id && d.name_english) {
         cities.push({
           city_id: +d.city_id,
@@ -38,7 +29,7 @@ export async function loadAirQualityData() {
 
     // Procesar distritos
     const districts: District[] = []
-    districtsRaw.forEach((d) => {
+    districtsRaw.forEach((d: { [key: string]: string }) => {
       if (d.district_id && d.city_id && d.name_english) {
         districts.push({
           district_id: +d.district_id,
@@ -51,7 +42,7 @@ export async function loadAirQualityData() {
 
     // Procesar estaciones
     const stations: Station[] = []
-    stationsRaw.forEach((d) => {
+    stationsRaw.forEach((d: { [key: string]: string }) => {
       if (d.station_id && d.name_english && d.district_id) {
         stations.push({
           station_id: +d.station_id,
@@ -68,11 +59,7 @@ export async function loadAirQualityData() {
     const airQuality: AirQualityData[] = []
     const parseTime = d3.timeParse("%Y-%m-%d %H:%M:%S") || d3.timeParse("%Y-%m-%d")
 
-    airQualityRaw.forEach((d, index) => {
-      // Mostrar progreso cada 10000 registros
-      if (index % 10000 === 0) {
-        console.log(`Procesando registro ${index}/${airQualityRaw.length}`)
-      }
+    airQualityRaw.forEach((d: any) => {
 
       if (!d.time || !d.station_id) return
 
@@ -92,29 +79,17 @@ export async function loadAirQualityData() {
         }
       }
 
-      if (!time) {
-        console.warn(`No se pudo parsear la fecha: ${d.time}`)
-        return
-      }
+      if (!time) return
 
       const stationId = +d.station_id
       const station = stations.find((s) => s.station_id === stationId)
-      if (!station) {
-        console.warn(`Estación no encontrada: ${stationId}`)
-        return
-      }
+      if (!station) return
 
       const district = districts.find((dist) => dist.district_id === station.district_id)
-      if (!district) {
-        console.warn(`Distrito no encontrado: ${station.district_id}`)
-        return
-      }
+      if (!district) return
 
       const city = cities.find((c) => c.city_id === district.city_id)
-      if (!city) {
-        console.warn(`Ciudad no encontrada: ${district.city_id}`)
-        return
-      }
+      if (!city) return
 
       // Función helper para parsear números
       const parseNumber = (value: string | undefined): number => {
@@ -145,19 +120,7 @@ export async function loadAirQualityData() {
       })
     })
 
-    console.log("Datos procesados exitosamente:", {
-      airQuality: airQuality.length,
-      stations: stations.length,
-      cities: cities.length,
-      districts: districts.length,
-      dateRange:
-        airQuality.length > 0
-          ? {
-              from: d3.min(airQuality, (d) => d.time),
-              to: d3.max(airQuality, (d) => d.time),
-            }
-          : null,
-    })
+    // Datos procesados
 
     // Validar que tenemos datos
     if (cities.length === 0) {
@@ -190,7 +153,6 @@ export async function loadAirQualityData() {
   }
 }
 
-// Función helper para obtener estadísticas de los datos
 export function getDataStatistics(data: AirQualityData[]) {
   if (data.length === 0) return null
 
@@ -257,29 +219,4 @@ export function getDataStatistics(data: AirQualityData[]) {
     cities: uniqueCities.size,
     metrics: stats,
   }
-}
-
-// Helper function to get station hierarchy
-export function getStationHierarchy(stations: Station[], cities: City[], districts: District[]) {
-  const hierarchy: Record<string, Record<string, Station[]>> = {}
-
-  stations.forEach((station) => {
-    const district = districts.find((d) => d.district_id === station.district_id)
-    const city = cities.find((c) => c.city_id === district?.city_id)
-
-    if (city && district) {
-      const cityName = city.name_english || city.name_chinese
-      const districtName = district.name_english || district.name_chinese
-
-      if (!hierarchy[cityName]) {
-        hierarchy[cityName] = {}
-      }
-      if (!hierarchy[cityName][districtName]) {
-        hierarchy[cityName][districtName] = []
-      }
-      hierarchy[cityName][districtName].push(station)
-    }
-  })
-
-  return hierarchy
 }

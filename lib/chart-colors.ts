@@ -55,4 +55,16 @@ export const getChartColors = (isDark: boolean) => {
 export const useChartColors = () => {
   const { theme, resolvedTheme } = useTheme()
   return getChartColors(resolvedTheme === 'dark')
-} 
+}
+
+export const METRIC_COLORS: Record<string, string> = {
+  AQI: '#2563eb',
+  PM25_Concentration: '#dc2626',
+  PM10_Concentration: '#ea580c',
+  NO2_Concentration: '#ca8a04',
+  CO_Concentration: '#16a34a',
+  O3_Concentration: '#2563eb',
+  SO2_Concentration: '#7c3aed',
+}
+
+export const getMetricColor = (metricKey: string) => METRIC_COLORS[metricKey] || '#6b7280'
