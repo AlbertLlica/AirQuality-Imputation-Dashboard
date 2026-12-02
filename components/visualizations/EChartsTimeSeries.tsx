@@ -815,9 +815,9 @@ export default function EChartsTimeSeries({
                 { key: "knn", label: "KNN" },
                 { key: "linear", label: "Interpolación lineal" },
                 { key: "moving", label: "Promedio móvil" },
-                { key: "pristi", label: "PrisTI" },
-                { key: "sdagrin", label: "SdaGrin" },
-                { key: "cofill", label: "Cofill" },
+                { key: "pristi", label: "PrisTI*" },
+                { key: "sdagrin", label: "SdaGrin*" },
+                { key: "cofill", label: "Cofill*" },
               ].map((opt) => (
                 <label key={opt.key} className="flex items-center gap-2 px-2 py-1 text-sm cursor-pointer">
                   <input
@@ -836,6 +836,9 @@ export default function EChartsTimeSeries({
                   <span>{opt.label}</span>
                 </label>
               ))}
+              <p className="mt-1 border-t border-gray-100 px-2 pt-2 text-[11px] leading-snug text-gray-500">
+                * En la demo pública estos modelos de deep learning se aproximan en el servidor (sin GPU ni pesos entrenados).
+              </p>
             </div>
           )}
         </div>
