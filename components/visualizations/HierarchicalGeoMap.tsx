@@ -75,7 +75,7 @@ const PROVINCE_CODES = [
 
 const resolveProvinceCode = (selectedCity: City | null): { code: string; mapName: string; url: string } => {
   if (!selectedCity) {
-    return { code: "100000", mapName: "china", url: "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json" }
+    return { code: "100000", mapName: "china", url: "/geojson/china.json" }
   }
   const defaultCode = "44"
   let code = defaultCode
@@ -511,7 +511,7 @@ export default function HierarchicalGeoMap({
     const cacheKey = mapName
     const loadChinaFallback = () => {
       const chinaKey = "china"
-      const chinaUrl = "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json"
+      const chinaUrl = "/geojson/china.json"
       if (geoCacheRef.current[chinaKey]) {
         render(geoCacheRef.current[chinaKey])
         return

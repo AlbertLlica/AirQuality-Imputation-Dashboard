@@ -24,7 +24,7 @@ type SearchHit =
   | { type: "station"; label: string; id: number; parentId: number }
 
 const CHINA_MAP_KEY = "china_full"
-const CHINA_MAP_URL = "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json"
+const CHINA_MAP_URL = "/geojson/china.json"
 
 export default function ChinaHierarchicalMap({
   stations,

@@ -410,7 +410,7 @@ export default function ChinaAdministrativeExplorer({
 
     // Load appropriate map
     if (viewLevel === "country") {
-      const chinaUrl = "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json"
+      const chinaUrl = "/geojson/china.json"
       if (geoCacheRef.current["china"]) {
         render(geoCacheRef.current["china"], "china")
       } else {
