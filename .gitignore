@@ -47,3 +47,7 @@ Thumbs.db
 
 # Data
 public/data/*.csv
+!public/data/airquality.csv
+!public/data/city.csv
+!public/data/district.csv
+!public/data/station.csv

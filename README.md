@@ -98,7 +98,9 @@ Los estilos personalizados se encuentran en `app/globals.css` con clases utilita
 - `.chart-container`: Contenedor para gráficos
 
 ## Data
-La Data esta dentro de la carpeta public/data/ descargar los csv de: [Data Download](https://www.microsoft.com/en-us/research/publication/forecasting-fine-grained-air-quality-based-on-big-data/?from=https://research.microsoft.com/apps/pubs/?id=246398&type=exact)
+`public/data/` incluye un subconjunto listo para la demo: **Beijing y Shenzhen** (47 estaciones), datos horarios de **mayo 2014 a abril 2015** (366.162 filas).
+
+Fuente: Yu Zheng et al., *Forecasting Fine-Grained Air Quality Based on Big Data*, KDD 2015, Microsoft Research ([publicación](https://www.microsoft.com/en-us/research/publication/forecasting-fine-grained-air-quality-based-on-big-data/), [dataset completo](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/Data-1.zip)). Para usar otras ciudades, descarga el dataset completo y reemplaza los CSV de `public/data/`.
 ## Contribuir
 
 1. Fork el proyecto

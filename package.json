@@ -24,7 +24,7 @@
     "d3": "latest",
     "echarts": "^5.5.0",
     "lucide-react": "^0.454.0",
-    "next": "15.2.4",
+    "next": "15.2.9",
     "next-themes": "latest",
     "react": "^19",
     "react-dom": "^19",
